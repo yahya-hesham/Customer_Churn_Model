@@ -1,0 +1,37 @@
+{
+  "draft": false,
+  "database design identical in both ZIPs": true,
+  "links work in the database ZIP": true,
+  "SQL and KPI examples": true,
+  "pip check": true,
+  "python tests": "63 passed in 26.86s",
+  "python tests, real model": "63 passed in 27.03s",
+  "dotnet tests": {
+    "synthetic model": {
+      "exit_code": 0,
+      "passed": 19,
+      "sample": true
+    },
+    "real model": {
+      "exit_code": 0,
+      "passed": 18,
+      "sample": true
+    }
+  },
+  "service starts as delivered": true,
+  "postman collection": "9 of 9 requests as expected",
+  "seconds": {
+    "python.exe check_sql.py DECIVA_Customer_Churn_Database_Desig": 1,
+    "dotnet build Deciva.CustomerChurn.sln": 11,
+    "py -3.13 -m venv .venv": 15,
+    "python.exe -m pip install -q --disable-pip-version-check -r ": 122,
+    "python.exe -m pip check": 2,
+    "python.exe fixture_model.py fixture": 16,
+    "python.exe -m pytest -q -n 3 -p no:cacheprovider": 34,
+    "powershell -NoProfile -ExecutionPolicy Bypass -File run_dotn": 20
+  },
+  "sha256": {
+    "DECIVA_Customer_Churn_API.zip": "f4323d9c3429b900a828ce0b5987243d3e7fd280ce4d97f0c498a5f52853827a",
+    "DECIVA_Customer_Churn_Database_Design.zip": "c6e30a8c03ab8bbf98137254bba6846e6bbc904367137fc22e7136820556d81a"
+  }
+}

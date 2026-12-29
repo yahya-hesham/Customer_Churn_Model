@@ -1,0 +1,24 @@
+# Runtime. Exact versions this package was tested with, on Python 3.13. XGBoost is the version the notebook trained with.
+xgboost==3.4.1
+scikit-learn==1.10.0
+pandas==3.1.2
+numpy==2.5.5
+joblib==1.6.0
+duckdb==2.0.1
+flask==3.1.3
+waitress==3.0.2
+
+# Installed by the packages above, pinned so that every installation is identical
+blinker==1.9.0
+click==8.5.1
+cloudpickle==3.1.3
+colorama==0.4.6 ; sys_platform == "win32"
+itsdangerous==2.2.0
+Jinja2==3.1.6
+MarkupSafe==3.0.4
+narwhals==2.31.0
+python-dateutil==4.0.0
+scipy==1.18.1
+threadpoolctl==3.8.0
+tzdata==2026.6
+Werkzeug==3.1.9

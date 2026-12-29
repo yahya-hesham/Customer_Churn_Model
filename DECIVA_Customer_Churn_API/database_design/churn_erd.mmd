@@ -1,0 +1,90 @@
+erDiagram
+    direction LR
+    Organizations ||--o{ Customers : owns
+    Organizations ||--o{ Products : owns
+    Customers ||--o{ ChurnPredictions : "is scored in"
+    Customers ||--o{ ChurnExclusions : "is not scored in"
+    Customers ||--o{ ChurnOutcomes : "really did"
+    Customers |o--o{ SalesTransactions : makes
+    SalesTransactions ||--|{ SalesTransactionItems : contains
+    Products ||--o{ SalesTransactionItems : "sold in"
+    AIModels ||--o{ AIModelVersions : has
+    AIModelVersions |o--o{ ChurnRuns : "scored by"
+    Organizations ||--o{ ChurnRuns : requests
+    ChurnRuns ||--o{ ChurnPredictions : produces
+    ChurnRuns ||--o{ ChurnExclusions : "leaves out"
+
+    Organizations {
+        int OrganizationId PK
+        date SalesHistoryStart
+        date SalesCompleteThrough
+    }
+    Customers {
+        int CustomerId PK
+        int OrganizationId FK
+        nvarchar ExternalCustomerId "unique per organization"
+        varchar ClubMemberStatus
+        bit IsDeleted
+    }
+    Products {
+        int ProductId PK
+        int OrganizationId FK
+        int ArticleId "unique per organization"
+        int DepartmentNo
+    }
+    SalesTransactions {
+        bigint SalesTransactionId PK
+        int OrganizationId FK
+        int CustomerId FK "empty if anonymous"
+        date SaleDate
+        varchar Status
+    }
+    SalesTransactionItems {
+        bigint SalesTransactionItemId PK
+        bigint SalesTransactionId FK
+        int OrganizationId FK
+        int ProductId FK
+        int Quantity
+        decimal UnitPrice
+        bit IsReturn
+    }
+    AIModels {
+        int AIModelId PK
+        varchar ModelKey UK
+    }
+    AIModelVersions {
+        int AIModelVersionId PK
+        int AIModelId FK
+        varchar Version
+    }
+    ChurnRuns {
+        bigint ChurnRunId PK
+        int OrganizationId FK
+        int AIModelVersionId FK
+        uniqueidentifier ServiceRunId UK
+        varchar IdempotencyKey "unique per organization"
+        date AsOfDate
+        smallint HorizonDays
+        varchar Status
+        bit IsActive "one per date and horizon"
+    }
+    ChurnPredictions {
+        bigint ChurnRunId PK, FK
+        int CustomerId PK, FK
+        int OrganizationId FK
+        decimal ChurnProbability
+        varchar RiskTier
+    }
+    ChurnExclusions {
+        bigint ChurnRunId PK, FK
+        int CustomerId PK, FK
+        int OrganizationId FK
+        varchar Reason
+    }
+    ChurnOutcomes {
+        int OrganizationId PK, FK
+        date AsOfDate PK
+        smallint HorizonDays PK
+        int CustomerId PK, FK
+        varchar Outcome
+    }

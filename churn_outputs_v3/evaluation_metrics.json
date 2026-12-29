@@ -1,0 +1,32 @@
+{
+  "average_precision": 0.7376064920335155,
+  "roc_auc": 0.7705881796054223,
+  "lift_at_10pct": 1.7102427910679239,
+  "brier_score": 0.19579014673719722,
+  "log_loss": 0.5733122400328214,
+  "accuracy": 0.5537866666666666,
+  "precision": 0.5214085056292562,
+  "recall": 0.9909416560299749,
+  "f1": 0.6832880653373333,
+  "f2": 0.8397085949148324,
+  "threshold": 0.16495995506812525,
+  "model": "XGB_V3_All_Features",
+  "variant": "{\"colsample_bytree\": 0.55, \"learning_rate\": 0.03, \"max_depth\": 6, \"min_child_weight\": 30}",
+  "test_snapshot": "2020-06-24",
+  "test_rows": 150000,
+  "test_churn_prevalence": 0.48574,
+  "confusion_matrix": [
+    [
+      10867,
+      66272
+    ],
+    [
+      660,
+      72201
+    ]
+  ],
+  "raw_test_brier_score": 0.19614063251256805,
+  "calibration_applied": true,
+  "medium_threshold": 0.08247997753406262,
+  "candidate_failures": 0
+}

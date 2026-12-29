@@ -1,0 +1,25 @@
+{
+  "rows": 31788324,
+  "invalid_customer_id": 0,
+  "invalid_date": 0,
+  "invalid_article": 0,
+  "invalid_price": 0,
+  "invalid_channel": 0,
+  "first_date": "2018-09-20",
+  "last_date": "2020-09-22",
+  "unique_customers": 1362281,
+  "channel_available": true,
+  "article_attribute_coverage": 1.0,
+  "customer_age_available": true,
+  "customer_profile_available": true,
+  "customers_with_age": 1346520,
+  "customers_with_club_status": 1356227,
+  "available_profile_cols": {
+    "age": true,
+    "fn": true,
+    "active": true,
+    "club": true,
+    "news": true,
+    "postal": true
+  }
+}

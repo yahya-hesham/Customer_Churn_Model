@@ -1,0 +1,316 @@
+{
+  "test_metrics": {
+    "average_precision": {
+      "original": 0.7376064920335155,
+      "regenerated": 0.7376064920335155,
+      "difference": 0.0
+    },
+    "roc_auc": {
+      "original": 0.7705881796054223,
+      "regenerated": 0.7705881796054223,
+      "difference": 0.0
+    },
+    "lift_at_10pct": {
+      "original": 1.7102427910679239,
+      "regenerated": 1.7102427910679239,
+      "difference": 0.0
+    },
+    "brier_score": {
+      "original": 0.19579014673719722,
+      "regenerated": 0.19579014673719722,
+      "difference": 0.0
+    },
+    "log_loss": {
+      "original": 0.5733122400328214,
+      "regenerated": 0.5733122400328214,
+      "difference": 0.0
+    },
+    "accuracy": {
+      "original": 0.5537866666666666,
+      "regenerated": 0.5537866666666666,
+      "difference": 0.0
+    },
+    "precision": {
+      "original": 0.5214085056292562,
+      "regenerated": 0.5214085056292562,
+      "difference": 0.0
+    },
+    "recall": {
+      "original": 0.9909416560299749,
+      "regenerated": 0.9909416560299749,
+      "difference": 0.0
+    },
+    "f1": {
+      "original": 0.6832880653373333,
+      "regenerated": 0.6832880653373333,
+      "difference": 0.0
+    },
+    "f2": {
+      "original": 0.8397085949148324,
+      "regenerated": 0.8397085949148324,
+      "difference": 0.0
+    },
+    "threshold": {
+      "original": 0.16495995506812525,
+      "regenerated": 0.16495995506812525,
+      "difference": 0.0
+    },
+    "test_churn_prevalence": {
+      "original": 0.48574,
+      "regenerated": 0.48574,
+      "difference": 0.0
+    },
+    "raw_test_brier_score": {
+      "original": 0.19614063251256805,
+      "regenerated": 0.19614063251256805,
+      "difference": 0.0
+    },
+    "medium_threshold": {
+      "original": 0.08247997753406262,
+      "regenerated": 0.08247997753406262,
+      "difference": 0.0
+    }
+  },
+  "other_fields_equal": {
+    "model": true,
+    "variant": true,
+    "test_snapshot": true,
+    "test_rows": true,
+    "calibration_applied": true,
+    "candidate_failures": true
+  },
+  "confusion_matrix": {
+    "original": [
+      [
+        10867,
+        66272
+      ],
+      [
+        660,
+        72201
+      ]
+    ],
+    "regenerated": [
+      [
+        10867,
+        66272
+      ],
+      [
+        660,
+        72201
+      ]
+    ],
+    "customers_moved": 0
+  },
+  "features_equal": true,
+  "product_spec_equal": true,
+  "split_equal": true,
+  "data_quality_equal": true,
+  "all_candidates_validation": [
+    {
+      "model": "XGB_V3_All_Features",
+      "variant": "{\"colsample_bytree\": 0.55, \"learning_rate\": 0.03, \"max_depth\": 6, \"min_child_weight\": 30}",
+      "trees_original": 822,
+      "trees_regenerated": 822,
+      "average_precision_original": 0.7209152692806262,
+      "average_precision_regenerated": 0.7209152692806262,
+      "roc_auc_original": 0.7467499507631926,
+      "roc_auc_regenerated": 0.7467499507631926
+    },
+    {
+      "model": "XGB_V3_All_Features",
+      "variant": "{\"colsample_bytree\": 0.65, \"max_depth\": 4, \"min_child_weight\": 20}",
+      "trees_original": 884,
+      "trees_regenerated": 884,
+      "average_precision_original": 0.7207747074462123,
+      "average_precision_regenerated": 0.7207747074462123,
+      "roc_auc_original": 0.7469134665757351,
+      "roc_auc_regenerated": 0.7469134665757351
+    },
+    {
+      "model": "XGB_V3_All_Features",
+      "variant": "{\"colsample_bytree\": 0.6, \"learning_rate\": 0.03, \"max_depth\": 5, \"min_child_weight\": 25}",
+      "trees_original": 900,
+      "trees_regenerated": 900,
+      "average_precision_original": 0.7207557194933585,
+      "average_precision_regenerated": 0.7207557194933585,
+      "roc_auc_original": 0.7467779344975,
+      "roc_auc_regenerated": 0.7467779344975
+    },
+    {
+      "model": "XGB_V3_All_Features",
+      "variant": "default",
+      "trees_original": 349,
+      "trees_regenerated": 349,
+      "average_precision_original": 0.7202840099532167,
+      "average_precision_regenerated": 0.7202840099532167,
+      "roc_auc_original": 0.7463727293419932,
+      "roc_auc_regenerated": 0.7463727293419932
+    },
+    {
+      "model": "XGB_Trial3_Product67",
+      "variant": "default",
+      "trees_original": 883,
+      "trees_regenerated": 883,
+      "average_precision_original": 0.7129812833825873,
+      "average_precision_regenerated": 0.7129812833825873,
+      "roc_auc_original": 0.7432018496511589,
+      "roc_auc_regenerated": 0.7432018496511589
+    },
+    {
+      "model": "XGB_Base_plus_Additional",
+      "variant": "default",
+      "trees_original": 696,
+      "trees_regenerated": 696,
+      "average_precision_original": 0.7106984838146863,
+      "average_precision_regenerated": 0.7106984838146863,
+      "roc_auc_original": 0.741714467732305,
+      "roc_auc_regenerated": 0.741714467732305
+    },
+    {
+      "model": "XGB_Base18",
+      "variant": "default",
+      "trees_original": 418,
+      "trees_regenerated": 418,
+      "average_precision_original": 0.69995343797089,
+      "average_precision_regenerated": 0.69995343797089,
+      "roc_auc_original": 0.7383081251291728,
+      "roc_auc_regenerated": 0.7383081251291728
+    },
+    {
+      "model": "XGB_Recency_Baseline",
+      "variant": "default",
+      "trees_original": 57,
+      "trees_regenerated": 57,
+      "average_precision_original": 0.6404293977828406,
+      "average_precision_regenerated": 0.6404293977828406,
+      "roc_auc_original": 0.6581966414534841,
+      "roc_auc_regenerated": 0.6581966414534841
+    }
+  ],
+  "importance": {
+    "gain_correlation": 1.0,
+    "gain_max_relative_difference": 0.0,
+    "top5_original": [
+      "club_member_status_code",
+      "active_purchase_days",
+      "purchase_gap_cv",
+      "recency_to_gap_ratio",
+      "customer_age"
+    ],
+    "top5_regenerated": [
+      "club_member_status_code",
+      "active_purchase_days",
+      "purchase_gap_cv",
+      "recency_to_gap_ratio",
+      "customer_age"
+    ]
+  },
+  "customers_scored": 740816,
+  "ten_saved_customer_scores": [
+    {
+      "original": 0.103746,
+      "regenerated": 0.103746,
+      "difference": 0.0,
+      "same_tier": true
+    },
+    {
+      "original": 0.793273,
+      "regenerated": 0.793273,
+      "difference": 0.0,
+      "same_tier": true
+    },
+    {
+      "original": 0.664762,
+      "regenerated": 0.664762,
+      "difference": 0.0,
+      "same_tier": true
+    },
+    {
+      "original": 0.635539,
+      "regenerated": 0.635539,
+      "difference": 0.0,
+      "same_tier": true
+    },
+    {
+      "original": 0.035935,
+      "regenerated": 0.035935,
+      "difference": 0.0,
+      "same_tier": true
+    },
+    {
+      "original": 0.072792,
+      "regenerated": 0.072792,
+      "difference": 0.0,
+      "same_tier": true
+    },
+    {
+      "original": 0.061903,
+      "regenerated": 0.061903,
+      "difference": 0.0,
+      "same_tier": true
+    },
+    {
+      "original": 0.159979,
+      "regenerated": 0.159979,
+      "difference": 0.0,
+      "same_tier": true
+    },
+    {
+      "original": 0.332063,
+      "regenerated": 0.332063,
+      "difference": 0.0,
+      "same_tier": true
+    },
+    {
+      "original": 0.406415,
+      "regenerated": 0.406415,
+      "difference": 0.0,
+      "same_tier": true
+    }
+  ],
+  "self_test_score": {
+    "original": 0.680754,
+    "regenerated": 0.680754
+  },
+  "regeneration": {
+    "origin": "REGENERATED from the notebook. Not the original file.",
+    "created_utc": "2026-12-29T23:22:25+00:00",
+    "model_version": "churn_v3_xgb_full",
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU, 621.47",
+    "python": "3.13.15",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "xgboost": "3.4.1",
+      "scikit-learn": "1.10.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "joblib": "1.6.0",
+      "duckdb": "2.0.1"
+    },
+    "sha256": {
+      "churn_model.joblib": "f8138c654623baffd73ed4d83276c1bdc4cbfa4ed736dd31099a637567abed6a",
+      "customer_churn_predictions.csv": "15f332a321b1f9af67c153c9aed79e045aa8316df3475cba491110ea6f38d663"
+    },
+    "notebook_cells": [
+      3,
+      4,
+      6,
+      7,
+      9,
+      11,
+      13,
+      14,
+      16,
+      17,
+      19,
+      21,
+      23,
+      27,
+      29
+    ],
+    "seconds": 440
+  }
+}

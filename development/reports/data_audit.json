@@ -1,0 +1,387 @@
+{
+  "splits": [
+    {
+      "role": "train",
+      "as_of": "2019-07-30",
+      "sampled": 350000,
+      "churn_reproduced": 175306,
+      "churn_reported": 175306,
+      "match": true,
+      "eligible": 738180,
+      "eligible_churn_rate": 0.500178818174429,
+      "customers_with_any_history": 959597,
+      "coverage_of_known_customers": 0.76926042911764
+    },
+    {
+      "role": "train",
+      "as_of": "2019-08-29",
+      "sampled": 350000,
+      "churn_reproduced": 173819,
+      "churn_reported": 173819,
+      "match": true,
+      "eligible": 722944,
+      "eligible_churn_rate": 0.4960121392528329,
+      "customers_with_any_history": 987177,
+      "coverage_of_known_customers": 0.7323347282199646
+    },
+    {
+      "role": "train",
+      "as_of": "2019-09-28",
+      "sampled": 350000,
+      "churn_reproduced": 167090,
+      "churn_reported": 167090,
+      "match": true,
+      "eligible": 723288,
+      "eligible_churn_rate": 0.4771681543175056,
+      "customers_with_any_history": 1015742,
+      "coverage_of_known_customers": 0.7120784608690002
+    },
+    {
+      "role": "train",
+      "as_of": "2019-10-28",
+      "sampled": 350000,
+      "churn_reproduced": 170566,
+      "churn_reported": 170566,
+      "match": true,
+      "eligible": 722053,
+      "eligible_churn_rate": 0.4866484870224208,
+      "customers_with_any_history": 1046563,
+      "coverage_of_known_customers": 0.6899278877621319
+    },
+    {
+      "role": "train",
+      "as_of": "2019-11-27",
+      "sampled": 350000,
+      "churn_reproduced": 169704,
+      "churn_reported": 169704,
+      "match": true,
+      "eligible": 717404,
+      "eligible_churn_rate": 0.4847003919688209,
+      "customers_with_any_history": 1075241,
+      "coverage_of_known_customers": 0.6672029805411066
+    },
+    {
+      "role": "train",
+      "as_of": "2019-12-27",
+      "sampled": 350000,
+      "churn_reproduced": 182316,
+      "churn_reported": 182316,
+      "match": true,
+      "eligible": 717995,
+      "eligible_churn_rate": 0.5202974951079047,
+      "customers_with_any_history": 1113867,
+      "coverage_of_known_customers": 0.6445967067881534
+    },
+    {
+      "role": "validation",
+      "as_of": "2020-03-26",
+      "sampled": 150000,
+      "churn_reproduced": 75767,
+      "churn_reported": 75767,
+      "match": true,
+      "eligible": 701590,
+      "eligible_churn_rate": 0.5039681295343434,
+      "customers_with_any_history": 1189917,
+      "coverage_of_known_customers": 0.5896125528083052
+    },
+    {
+      "role": "test",
+      "as_of": "2020-06-24",
+      "sampled": 150000,
+      "churn_reproduced": 72861,
+      "churn_reported": 72861,
+      "match": true,
+      "eligible": 719992,
+      "eligible_churn_rate": 0.4844748274980833,
+      "customers_with_any_history": 1291147,
+      "coverage_of_known_customers": 0.5576375114529949
+    }
+  ],
+  "profile_leakage": [
+    {
+      "as_of": "2019-07-30",
+      "role": "train",
+      "attribute": "club_member_status_code",
+      "value_high": 2,
+      "value_low": 1,
+      "n_low": 36656,
+      "churn_high": 0.4818982415434642,
+      "churn_low": 0.8484013531209079,
+      "matched_gap": 0.18397363019347368
+    },
+    {
+      "as_of": "2019-07-30",
+      "role": "train",
+      "attribute": "customer_active_flag",
+      "value_high": 1,
+      "value_low": 0,
+      "n_low": 458357,
+      "churn_high": 0.4366367310764305,
+      "churn_low": 0.5389707149667181,
+      "matched_gap": 0.050711799386326674
+    },
+    {
+      "as_of": "2019-07-30",
+      "role": "train",
+      "attribute": "customer_fn_flag",
+      "value_high": 1,
+      "value_low": 0,
+      "n_low": 452880,
+      "churn_high": 0.4391763056431826,
+      "churn_low": 0.538608461402579,
+      "matched_gap": 0.04909915474816874
+    },
+    {
+      "as_of": "2019-08-29",
+      "role": "train",
+      "attribute": "club_member_status_code",
+      "value_high": 2,
+      "value_low": 1,
+      "n_low": 33932,
+      "churn_high": 0.4788290627759569,
+      "churn_low": 0.842950607096546,
+      "matched_gap": 0.18622048861236024
+    },
+    {
+      "as_of": "2019-08-29",
+      "role": "train",
+      "attribute": "customer_active_flag",
+      "value_high": 1,
+      "value_low": 0,
+      "n_low": 448695,
+      "churn_high": 0.43250841388665046,
+      "churn_low": 0.5348265525579737,
+      "matched_gap": 0.05028613642542539
+    },
+    {
+      "as_of": "2019-08-29",
+      "role": "train",
+      "attribute": "customer_fn_flag",
+      "value_high": 1,
+      "value_low": 0,
+      "n_low": 443589,
+      "churn_high": 0.43465482987596427,
+      "churn_low": 0.5346525725389945,
+      "matched_gap": 0.04873053166817611
+    },
+    {
+      "as_of": "2019-09-28",
+      "role": "train",
+      "attribute": "club_member_status_code",
+      "value_high": 2,
+      "value_low": 1,
+      "n_low": 31620,
+      "churn_high": 0.4603097303447326,
+      "churn_low": 0.8427577482605946,
+      "matched_gap": 0.20561758257173476
+    },
+    {
+      "as_of": "2019-09-28",
+      "role": "train",
+      "attribute": "customer_active_flag",
+      "value_high": 1,
+      "value_low": 0,
+      "n_low": 449624,
+      "churn_high": 0.4037578928905519,
+      "churn_low": 0.5218493674714872,
+      "matched_gap": 0.06499266038735096
+    },
+    {
+      "as_of": "2019-09-28",
+      "role": "train",
+      "attribute": "customer_fn_flag",
+      "value_high": 1,
+      "value_low": 0,
+      "n_low": 444587,
+      "churn_high": 0.40585430263974653,
+      "churn_low": 0.521873109200224,
+      "matched_gap": 0.0635747718397071
+    },
+    {
+      "as_of": "2019-10-28",
+      "role": "train",
+      "attribute": "club_member_status_code",
+      "value_high": 2,
+      "value_low": 1,
+      "n_low": 30101,
+      "churn_high": 0.46959839270042286,
+      "churn_low": 0.8541244476927676,
+      "matched_gap": 0.20869028644553267
+    },
+    {
+      "as_of": "2019-10-28",
+      "role": "train",
+      "attribute": "customer_active_flag",
+      "value_high": 1,
+      "value_low": 0,
+      "n_low": 448300,
+      "churn_high": 0.4064759107662747,
+      "churn_low": 0.5356056212357796,
+      "matched_gap": 0.07585383512975007
+    },
+    {
+      "as_of": "2019-10-28",
+      "role": "train",
+      "attribute": "customer_fn_flag",
+      "value_high": 1,
+      "value_low": 0,
+      "n_low": 443332,
+      "churn_high": 0.40849451602139775,
+      "churn_low": 0.5357835662663647,
+      "matched_gap": 0.07469297848921147
+    },
+    {
+      "as_of": "2019-11-27",
+      "role": "train",
+      "attribute": "club_member_status_code",
+      "value_high": 2,
+      "value_low": 1,
+      "n_low": 29027,
+      "churn_high": 0.46762810230686225,
+      "churn_low": 0.8633341371826231,
+      "matched_gap": 0.22389528546587692
+    },
+    {
+      "as_of": "2019-11-27",
+      "role": "train",
+      "attribute": "customer_active_flag",
+      "value_high": 1,
+      "value_low": 0,
+      "n_low": 444661,
+      "churn_high": 0.4100013565884367,
+      "churn_low": 0.5305187547367545,
+      "matched_gap": 0.06798774826065601
+    },
+    {
+      "as_of": "2019-11-27",
+      "role": "train",
+      "attribute": "customer_fn_flag",
+      "value_high": 1,
+      "value_low": 0,
+      "n_low": 439753,
+      "churn_high": 0.411847967412327,
+      "churn_low": 0.5306979145111006,
+      "matched_gap": 0.06694556125588338
+    },
+    {
+      "as_of": "2019-12-27",
+      "role": "train",
+      "attribute": "club_member_status_code",
+      "value_high": 2,
+      "value_low": 1,
+      "n_low": 26958,
+      "churn_high": 0.5056716417910447,
+      "churn_low": 0.8680540099413903,
+      "matched_gap": 0.19178023837009026
+    },
+    {
+      "as_of": "2019-12-27",
+      "role": "train",
+      "attribute": "customer_active_flag",
+      "value_high": 1,
+      "value_low": 0,
+      "n_low": 443092,
+      "churn_high": 0.46461115375241446,
+      "churn_low": 0.5548463975878598,
+      "matched_gap": 0.0333777987964798
+    },
+    {
+      "as_of": "2019-12-27",
+      "role": "train",
+      "attribute": "customer_fn_flag",
+      "value_high": 1,
+      "value_low": 0,
+      "n_low": 438160,
+      "churn_high": 0.4662497543195097,
+      "churn_low": 0.5548155924776338,
+      "matched_gap": 0.032298353277409785
+    },
+    {
+      "as_of": "2020-03-26",
+      "role": "validation",
+      "attribute": "club_member_status_code",
+      "value_high": 2,
+      "value_low": 1,
+      "n_low": 22232,
+      "churn_high": 0.4931465159363079,
+      "churn_low": 0.8052806765023389,
+      "matched_gap": 0.16273742541950412
+    },
+    {
+      "as_of": "2020-03-26",
+      "role": "validation",
+      "attribute": "customer_active_flag",
+      "value_high": 1,
+      "value_low": 0,
+      "n_low": 434122,
+      "churn_high": 0.43876276788251306,
+      "churn_low": 0.5441419693081668,
+      "matched_gap": 0.057452058977147176
+    },
+    {
+      "as_of": "2020-03-26",
+      "role": "validation",
+      "attribute": "customer_fn_flag",
+      "value_high": 1,
+      "value_low": 0,
+      "n_low": 429495,
+      "churn_high": 0.43971774564030947,
+      "churn_low": 0.5446722313414591,
+      "matched_gap": 0.05736334335814641
+    },
+    {
+      "as_of": "2020-06-24",
+      "role": "test",
+      "attribute": "club_member_status_code",
+      "value_high": 2,
+      "value_low": 1,
+      "n_low": 22917,
+      "churn_high": 0.4726101815735995,
+      "churn_low": 0.8380241741938299,
+      "matched_gap": 0.21651715775052233
+    },
+    {
+      "as_of": "2020-06-24",
+      "role": "test",
+      "attribute": "customer_active_flag",
+      "value_high": 1,
+      "value_low": 0,
+      "n_low": 450823,
+      "churn_high": 0.4023828895600905,
+      "churn_low": 0.5334887527921157,
+      "matched_gap": 0.07469516729078904
+    },
+    {
+      "as_of": "2020-06-24",
+      "role": "test",
+      "attribute": "customer_fn_flag",
+      "value_high": 1,
+      "value_low": 0,
+      "n_low": 446143,
+      "churn_high": 0.40343035760583384,
+      "churn_low": 0.5342210905472012,
+      "matched_gap": 0.07448114364841277
+    }
+  ],
+  "overlap": {
+    "train_rows": 2100000,
+    "train_unique_customers": 814250,
+    "test_customers_also_in_train": 99055,
+    "test_customers_also_in_validation": 0
+  },
+  "baselines_on_test_2020_06_24": {
+    "rows": 150000,
+    "prevalence": 0.48574,
+    "majority_accuracy": 0.5142599999999999,
+    "recency_rule": {
+      "rule": "churn if recency_days >= 58 (cut-off chosen on 2020-03-26)",
+      "accuracy": 0.6232733333333333,
+      "precision": 0.6266261925411969,
+      "recall": 0.5553039348897215,
+      "roc_auc": 0.6584610903741283,
+      "average_precision": 0.6134825750864424,
+      "precision_top_10pct": 0.6726,
+      "lift_top_10pct": 1.3846913986906575
+    }
+  }
+}

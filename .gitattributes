@@ -1,0 +1,2 @@
+# Git must not change line endings: the service checks SHA-256 hashes of its files.
+* -text

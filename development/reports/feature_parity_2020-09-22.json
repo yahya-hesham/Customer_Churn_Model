@@ -1,0 +1,71 @@
+{
+  "as_of": "2020-09-22",
+  "reference_customers": 740816,
+  "service_customers": 740816,
+  "missing_customers": 0,
+  "features": 80,
+  "null_pattern_differences": 0,
+  "values_compared": 59265280,
+  "exactly_equal": 59265280,
+  "max_absolute_difference": 0.0,
+  "max_relative_difference": 0.0,
+  "tolerance_relative": 1e-05,
+  "passed": true,
+  "worst": [
+    {
+      "feature": "weekend_purchase_share",
+      "relative": 0.0,
+      "absolute": 0.0,
+      "rows": 0
+    },
+    {
+      "feature": "unique_products_purchased",
+      "relative": 0.0,
+      "absolute": 0.0,
+      "rows": 0
+    },
+    {
+      "feature": "spending_momentum_30_90",
+      "relative": 0.0,
+      "absolute": 0.0,
+      "rows": 0
+    },
+    {
+      "feature": "spending_last_90_days",
+      "relative": 0.0,
+      "absolute": 0.0,
+      "rows": 0
+    },
+    {
+      "feature": "spending_last_7_days",
+      "relative": 0.0,
+      "absolute": 0.0,
+      "rows": 0
+    },
+    {
+      "feature": "spending_last_30_days",
+      "relative": 0.0,
+      "absolute": 0.0,
+      "rows": 0
+    }
+  ],
+  "seconds_staging": 84.3,
+  "seconds_total": 121.3,
+  "peak_memory_mb": 3181,
+  "counts": {
+    "transaction_rows_received": 31788324,
+    "transaction_rows_after_as_of": 0,
+    "transaction_rows_without_customer": 0,
+    "duplicate_transaction_rows": 0,
+    "units_in_window": 8022449,
+    "customer_rows_received": 1371980,
+    "customers_known": 1371980,
+    "customers_eligible": 740816,
+    "customers_excluded": 631164,
+    "excluded_by_reason": {
+      "NO_PURCHASE_IN_LAST_180_DAYS": 621465,
+      "NO_PURCHASE_ON_OR_BEFORE_AS_OF": 9699
+    }
+  },
+  "warnings": []
+}

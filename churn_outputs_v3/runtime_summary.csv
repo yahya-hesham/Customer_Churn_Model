@@ -1,0 +1,8 @@
+stage,seconds,formatted
+Data loading,18.36927999998443,0:00:18
+Purchase-gap diagnostics,0.24894920000224374,0:00:00
+Feature engineering (all snapshots),235.28232339999522,0:03:55
+XGBoost ablation training,603.3670453999948,0:10:03
+V3 Hyperparameter tuning,277.30493959999876,0:04:37
+Robustness check,477.4903450999991,0:07:57
+Batch scoring (all eligible customers),157.71500889997697,0:02:38

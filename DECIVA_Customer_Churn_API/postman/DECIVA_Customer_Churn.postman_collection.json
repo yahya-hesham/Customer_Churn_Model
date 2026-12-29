@@ -1,0 +1,283 @@
+{
+  "info": {
+    "name": "DECIVA Customer Churn",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Set apiKey first. Run from top to bottom. Wait until 'Run status' says succeeded before the downloads. If Postman cannot find the files, set its working directory to the postman folder."
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8010"
+    },
+    {
+      "key": "apiKey",
+      "value": ""
+    },
+    {
+      "key": "organizationId",
+      "value": "demo-company"
+    },
+    {
+      "key": "runId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/health"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Ready",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/ready"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "OpenAPI",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/openapi.json"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Submit exports",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "{{apiKey}}"
+          },
+          {
+            "key": "X-Organization-Id",
+            "value": "{{organizationId}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "postman-1"
+          }
+        ],
+        "url": "{{baseUrl}}/v1/churn/runs",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "as_of_date",
+              "value": "2020-09-22",
+              "type": "text"
+            },
+            {
+              "key": "history_start",
+              "value": "2020-03-27",
+              "type": "text"
+            },
+            {
+              "key": "transactions",
+              "type": "file",
+              "src": "../examples/sample_transactions.csv"
+            },
+            {
+              "key": "customers",
+              "type": "file",
+              "src": "../examples/sample_customers.csv"
+            },
+            {
+              "key": "products",
+              "type": "file",
+              "src": "../examples/sample_products.csv"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status 202\", () => pm.response.to.have.status(202));",
+              "pm.collectionVariables.set(\"runId\", pm.response.json().run_id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Run status",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "{{apiKey}}"
+          },
+          {
+            "key": "X-Organization-Id",
+            "value": "{{organizationId}}"
+          }
+        ],
+        "url": "{{baseUrl}}/v1/churn/runs/{{runId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Predictions",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "{{apiKey}}"
+          },
+          {
+            "key": "X-Organization-Id",
+            "value": "{{organizationId}}"
+          }
+        ],
+        "url": "{{baseUrl}}/v1/churn/runs/{{runId}}/predictions.csv"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Exclusions",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "{{apiKey}}"
+          },
+          {
+            "key": "X-Organization-Id",
+            "value": "{{organizationId}}"
+          }
+        ],
+        "url": "{{baseUrl}}/v1/churn/runs/{{runId}}/exclusions.csv"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Error: no key",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Organization-Id",
+            "value": "{{organizationId}}"
+          }
+        ],
+        "url": "{{baseUrl}}/v1/churn/runs/{{runId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status 401\", () => pm.response.to.have.status(401));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Error: another organization",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "{{apiKey}}"
+          },
+          {
+            "key": "X-Organization-Id",
+            "value": "another-company"
+          }
+        ],
+        "url": "{{baseUrl}}/v1/churn/runs/{{runId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status 404\", () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "statements_parsed": {
+    "reference_schema.sql": 16,
+    "example_queries.sql": 14,
+    "kpi_queries.sql": 8,
+    "kpi_example_data.sql": 25
+  },
+  "tables": 11,
+  "foreign_keys": 13,
+  "kpi_results": {
+    "K0": {
+      "ChurnRunId": 3.0
+    },
+    "K0 other organization": {
+      "ChurnRunId": 5.0
+    },
+    "K0b": {
+      "ChurnRunId": 1.0
+    },
+    "K1": {
+      "CustomersKnown": 10.0,
+      "CustomersEligible": 8.0,
+      "CustomersScored": 8.0,
+      "ScoringCoverage": 1.0,
+      "EligibleShare": 0.8,
+      "PriorityCustomers": 4.0,
+      "PriorityShare": 0.5,
+      "MeanRisk": 0.45625,
+      "ExpectedChurners": 3.65
+    },
+    "K2": {
+      "1": [
+        2,
+        0.25
+      ],
+      "2": [
+        1,
+        0.125
+      ],
+      "3": [
+        2,
+        0.25
+      ],
+      "4": [
+        1,
+        0.125
+      ],
+      "5": [
+        2,
+        0.25
+      ]
+    },
+    "K3": {
+      "MatchedCustomers": 7.0,
+      "MeanRiskNow": 0.5142857142857143,
+      "MeanRiskBefore": 0.4571428571428572,
+      "MeanRiskChange": 0.05714285714285716,
+      "NewlyPriority": 1.0,
+      "NoLongerPriority": 0.0
+    },
+    "K4 ACTIVE": {
+      "Customers": 5.0,
+      "PriorityCustomers": 2.0,
+      "MeanRisk": 0.41
+    },
+    "K4 PRE-CREATE": {
+      "Customers": 3.0,
+      "PriorityCustomers": 2.0,
+      "MeanRisk": 0.5333333333333333
+    },
+    "K5": {
+      "Customers": 8.0,
+      "TotalSpend": 920.0,
+      "SpendAtRisk": 435.0,
+      "SpendAtRiskShare": 0.47282608695652173
+    },
+    "K6 cutoff 0.50": {
+      "ScoredCustomers": 8.0,
+      "KnownOutcomes": 7.0,
+      "OutcomeCoverage": 0.875,
+      "ActualChurnRate": 0.42857142857142855,
+      "Precision_": 0.6666666666666666,
+      "Recall_": 0.6666666666666666,
+      "FalsePositiveRate": 0.25,
+      "CalibrationGap": 0.028571428571428636
+    },
+    "K6 model threshold": {
+      "Precision_": 0.42857142857142855,
+      "Recall_": 1.0,
+      "FalsePositiveRate": 1.0
+    },
+    "K6 not matured": {
+      "KnownOutcomes": 0.0,
+      "ActualChurnRate": null,
+      "Precision_": null,
+      "Recall_": null,
+      "FalsePositiveRate": null,
+      "CalibrationGap": null
+    }
+  },
+  "problems": []
+}

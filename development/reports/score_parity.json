@@ -1,0 +1,21 @@
+{
+  "model": {
+    "model_version": "churn_v3_xgb_full",
+    "threshold_version": "f2-2020-03-26",
+    "decision_threshold": 0.16495995506812525,
+    "medium_threshold": 0.08247997753406262,
+    "horizon_days": 90,
+    "lookback_days": 180,
+    "artifact_sha256": "f8138c654623baffd73ed4d83276c1bdc4cbfa4ed736dd31099a637567abed6a",
+    "is_test_fixture": false
+  },
+  "as_of": "2020-09-22",
+  "note": "independently reproduced",
+  "only_reported": 0,
+  "only_service": 0,
+  "compared": 740816,
+  "max_difference": 1.1245542070881243e-06,
+  "differences_above_0_000002": 0,
+  "tier_differences": 0,
+  "passed": true
+}

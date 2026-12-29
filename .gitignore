@@ -1,0 +1,36 @@
+# Datasets: too large for GitHub (limit 100 MB per file). See data/README.md
+/data/*
+!/data/README.md
+/data.zip
+
+# Notebook output with one row per real customer
+customer_churn_predictions.csv
+# Notebook working database (over 1 GB)
+_working_v3*.duckdb*
+_duckdb_temp/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Secrets and local settings
+.env
+.env.*
+settings.ps1
+
+# .NET build output
+bin/
+obj/
+.vs/
+
+# Temporary files
+*.tmp
+*.log
+*.bak
+~$*
+Thumbs.db
+.DS_Store
+.extension/

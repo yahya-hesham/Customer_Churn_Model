@@ -1,0 +1,11 @@
+{
+  "as_of": "2020-09-22",
+  "csv_mb": 1085,
+  "uploaded_gzip_mb": 279,
+  "upload_seconds": 3.7,
+  "total_seconds": 83.2,
+  "peak_memory_mb": 3401,
+  "customers_scored": 740816,
+  "predictions_mb": 121,
+  "model": "churn_v3_xgb_full"
+}

@@ -1,0 +1,11 @@
+{
+  "as_of": "2020-06-24",
+  "customers": 719992,
+  "ids_equal": true,
+  "values": 57599360,
+  "equal_with_real_future": 57599360,
+  "equal_with_altered_future": 57599360,
+  "max_abs_diff": 0.0,
+  "label_churners_with_real_future": 348818,
+  "label_churners_if_future_missing": 719992
+}

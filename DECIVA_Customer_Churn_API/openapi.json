@@ -1,0 +1,986 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "DECIVA Customer Churn API",
+    "version": "1.0.0",
+    "description": "Internal service. Scores customers with at least one purchase in the 180 days ending at as_of_date for the risk of no purchase in the following 90 days. Only the ASP.NET Core backend may call it."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8010"
+    }
+  ],
+  "security": [
+    {
+      "ApiKey": []
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "The process is running",
+        "operationId": "health",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Running",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "ok"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "status"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ready": {
+      "get": {
+        "summary": "The model is loaded and runs are accepted",
+        "operationId": "ready",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Ready",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Readiness"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Not ready",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Readiness"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/openapi.json": {
+      "get": {
+        "summary": "This document",
+        "operationId": "openapi",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "OpenAPI 3.0"
+          }
+        }
+      }
+    },
+    "/v1/churn/runs": {
+      "post": {
+        "summary": "Submit exports for scoring",
+        "operationId": "createRun",
+        "parameters": [
+          {
+            "name": "X-Organization-Id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,64}$"
+            },
+            "description": "Set by the ASP.NET Core backend from the signed-in user's company. Never taken from the browser."
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+            },
+            "description": "Repeat the same key after a network error: the existing run is returned instead of a second one."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "as_of_date": {
+                    "type": "string",
+                    "format": "date",
+                    "description": "Last day included. Must be a complete business day."
+                  },
+                  "history_start": {
+                    "type": "string",
+                    "format": "date",
+                    "description": "First day the transactions export covers. At least 179 days before as_of_date."
+                  },
+                  "transactions": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "CSV or gzip CSV"
+                  },
+                  "customers": {
+                    "type": "string",
+                    "format": "binary"
+                  },
+                  "products": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                },
+                "required": [
+                  "as_of_date",
+                  "history_start",
+                  "transactions",
+                  "customers",
+                  "products"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Accepted, or the existing run when Idempotent-Replay is true",
+            "headers": {
+              "Location": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Idempotent-Replay": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "true",
+                    "false"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Run"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid header or field: INVALID_ORGANIZATION, INVALID_FIELD, AS_OF_IN_FUTURE, MISSING_FILE, INVALID_IDEMPOTENCY_KEY",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHORIZED",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "IDEMPOTENCY_KEY_REUSED",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "REQUEST_TOO_LARGE",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "BUSY. Wait for Retry-After seconds.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "MODEL_NOT_READY",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/churn/runs/{run_id}": {
+      "get": {
+        "summary": "Status, counts, warnings or error",
+        "operationId": "getRun",
+        "parameters": [
+          {
+            "name": "X-Organization-Id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,64}$"
+            },
+            "description": "Set by the ASP.NET Core backend from the signed-in user's company. Never taken from the browser."
+          },
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The run",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Run"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHORIZED",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "RUN_NOT_FOUND: no such run for this organization",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/churn/runs/{run_id}/predictions.csv": {
+      "get": {
+        "summary": "One row per scored customer",
+        "operationId": "getPredictions",
+        "parameters": [
+          {
+            "name": "X-Organization-Id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,64}$"
+            },
+            "description": "Set by the ASP.NET Core backend from the signed-in user's company. Never taken from the browser."
+          },
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "UTF-8 CSV with the columns organization_id, run_id, customer_id, as_of_date, horizon_days, churn_probability, predicted_churn, risk_tier, model_version, threshold_version",
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHORIZED",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "RUN_NOT_FOUND: no such run for this organization",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "RUN_NOT_SUCCEEDED",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "RESULTS_EXPIRED",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/churn/runs/{run_id}/exclusions.csv": {
+      "get": {
+        "summary": "Customers that were not scored, with the reason",
+        "operationId": "getExclusions",
+        "parameters": [
+          {
+            "name": "X-Organization-Id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,64}$"
+            },
+            "description": "Set by the ASP.NET Core backend from the signed-in user's company. Never taken from the browser."
+          },
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "UTF-8 CSV with the columns customer_id, reason",
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHORIZED",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "RUN_NOT_FOUND: no such run for this organization",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "RUN_NOT_SUCCEEDED",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "RESULTS_EXPIRED",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key"
+      }
+    },
+    "schemas": {
+      "Model": {
+        "type": "object",
+        "properties": {
+          "model_version": {
+            "type": "string"
+          },
+          "threshold_version": {
+            "type": "string"
+          },
+          "decision_threshold": {
+            "type": "number"
+          },
+          "medium_threshold": {
+            "type": "number"
+          },
+          "horizon_days": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "lookback_days": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "artifact_sha256": {
+            "type": "string"
+          },
+          "is_test_fixture": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "model_version",
+          "threshold_version",
+          "decision_threshold",
+          "medium_threshold",
+          "horizon_days",
+          "lookback_days",
+          "artifact_sha256",
+          "is_test_fixture"
+        ]
+      },
+      "Problem": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message"
+        ]
+      },
+      "Readiness": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ready",
+              "not_ready"
+            ]
+          },
+          "model": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Model"
+              }
+            ],
+            "nullable": true
+          },
+          "problem": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Problem"
+              }
+            ],
+            "nullable": true
+          }
+        },
+        "required": [
+          "status",
+          "model",
+          "problem"
+        ]
+      },
+      "Counts": {
+        "type": "object",
+        "properties": {
+          "transaction_rows_received": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "transaction_rows_after_as_of": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "transaction_rows_without_customer": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "duplicate_transaction_rows": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "units_in_window": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "customer_rows_received": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "customers_known": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "customers_eligible": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "customers_excluded": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "excluded_by_reason": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "customers_scored": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "predicted_churn": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "by_risk_tier": {
+            "type": "object",
+            "properties": {
+              "High": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "Medium": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "Low": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "High",
+              "Medium",
+              "Low"
+            ]
+          }
+        },
+        "required": [
+          "transaction_rows_received",
+          "transaction_rows_after_as_of",
+          "transaction_rows_without_customer",
+          "duplicate_transaction_rows",
+          "units_in_window",
+          "customer_rows_received",
+          "customers_known",
+          "customers_eligible",
+          "customers_excluded",
+          "excluded_by_reason",
+          "customers_scored",
+          "predicted_churn",
+          "by_risk_tier"
+        ]
+      },
+      "Warning": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer",
+            "nullable": true
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "count"
+        ]
+      },
+      "RunError": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "details": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "details"
+        ]
+      },
+      "Predictions": {
+        "type": "object",
+        "properties": {
+          "row_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sha256": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "row_count",
+          "sha256"
+        ]
+      },
+      "Links": {
+        "type": "object",
+        "properties": {
+          "self": {
+            "type": "string"
+          },
+          "predictions": {
+            "type": "string",
+            "nullable": true
+          },
+          "exclusions": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "self",
+          "predictions",
+          "exclusions"
+        ]
+      },
+      "Run": {
+        "type": "object",
+        "properties": {
+          "run_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "organization_id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "running",
+              "succeeded",
+              "failed",
+              "expired"
+            ]
+          },
+          "as_of_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "history_start": {
+            "type": "string",
+            "format": "date"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "started_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "finished_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "model": {
+            "$ref": "#/components/schemas/Model"
+          },
+          "counts": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Counts"
+              }
+            ],
+            "nullable": true
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Warning"
+            }
+          },
+          "predictions": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Predictions"
+              }
+            ],
+            "nullable": true
+          },
+          "error": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RunError"
+              }
+            ],
+            "nullable": true
+          },
+          "score_semantics": {
+            "type": "string"
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          }
+        },
+        "required": [
+          "run_id",
+          "organization_id",
+          "status",
+          "as_of_date",
+          "history_start",
+          "created_at",
+          "started_at",
+          "finished_at",
+          "expires_at",
+          "model",
+          "counts",
+          "warnings",
+          "predictions",
+          "error",
+          "score_semantics",
+          "links"
+        ]
+      },
+      "ErrorResponse": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "object"
+              },
+              "request_id": {
+                "type": "string",
+                "nullable": true
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "details",
+              "request_id"
+            ]
+          }
+        },
+        "required": [
+          "error"
+        ]
+      }
+    }
+  }
+}

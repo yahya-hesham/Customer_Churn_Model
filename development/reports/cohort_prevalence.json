@@ -1,0 +1,182 @@
+{
+  "tenure_days": [
+    {
+      "group": "000-030",
+      "customers": 17616,
+      "churn_rate": 0.5908,
+      "ci95_plus_minus": 0.0073,
+      "sparse": false
+    },
+    {
+      "group": "031-090",
+      "customers": 35641,
+      "churn_rate": 0.6175,
+      "ci95_plus_minus": 0.005,
+      "sparse": false
+    },
+    {
+      "group": "091-150",
+      "customers": 51173,
+      "churn_rate": 0.4794,
+      "ci95_plus_minus": 0.0043,
+      "sparse": false
+    },
+    {
+      "group": "151-179",
+      "customers": 45570,
+      "churn_rate": 0.3492,
+      "ci95_plus_minus": 0.0044,
+      "sparse": false
+    }
+  ],
+  "active_days": [
+    {
+      "group": "1",
+      "customers": 64746,
+      "churn_rate": 0.693,
+      "ci95_plus_minus": 0.0036,
+      "sparse": false
+    },
+    {
+      "group": "2-3",
+      "customers": 49291,
+      "churn_rate": 0.446,
+      "ci95_plus_minus": 0.0044,
+      "sparse": false
+    },
+    {
+      "group": "4-6",
+      "customers": 23801,
+      "churn_rate": 0.2164,
+      "ci95_plus_minus": 0.0052,
+      "sparse": false
+    },
+    {
+      "group": "7+",
+      "customers": 12162,
+      "churn_rate": 0.0704,
+      "ci95_plus_minus": 0.0045,
+      "sparse": false
+    }
+  ],
+  "recency_days": [
+    {
+      "group": "000-030",
+      "customers": 62357,
+      "churn_rate": 0.3361,
+      "ci95_plus_minus": 0.0037,
+      "sparse": false
+    },
+    {
+      "group": "031-060",
+      "customers": 25519,
+      "churn_rate": 0.503,
+      "ci95_plus_minus": 0.0061,
+      "sparse": false
+    },
+    {
+      "group": "061-090",
+      "customers": 21011,
+      "churn_rate": 0.6166,
+      "ci95_plus_minus": 0.0066,
+      "sparse": false
+    },
+    {
+      "group": "091-179",
+      "customers": 41113,
+      "churn_rate": 0.6351,
+      "ci95_plus_minus": 0.0047,
+      "sparse": false
+    }
+  ],
+  "channel": [
+    {
+      "group": "both",
+      "customers": 35485,
+      "churn_rate": 0.228,
+      "ci95_plus_minus": 0.0044,
+      "sparse": false
+    },
+    {
+      "group": "online",
+      "customers": 85057,
+      "churn_rate": 0.5971,
+      "ci95_plus_minus": 0.0033,
+      "sparse": false
+    },
+    {
+      "group": "store",
+      "customers": 29458,
+      "churn_rate": 0.4747,
+      "ci95_plus_minus": 0.0057,
+      "sparse": false
+    }
+  ],
+  "club_status": [
+    {
+      "group": "ACTIVE",
+      "customers": 145001,
+      "churn_rate": 0.4737,
+      "ci95_plus_minus": 0.0026,
+      "sparse": false
+    },
+    {
+      "group": "LEFT CLUB",
+      "customers": 28,
+      "churn_rate": 0.8214,
+      "ci95_plus_minus": 0.1419,
+      "sparse": true
+    },
+    {
+      "group": "PRE-CREATE",
+      "customers": 4752,
+      "churn_rate": 0.8457,
+      "ci95_plus_minus": 0.0103,
+      "sparse": false
+    },
+    {
+      "group": "missing",
+      "customers": 219,
+      "churn_rate": 0.5799,
+      "ci95_plus_minus": 0.0654,
+      "sparse": true
+    }
+  ],
+  "age_band": [
+    {
+      "group": "00-25",
+      "customers": 48615,
+      "churn_rate": 0.4802,
+      "ci95_plus_minus": 0.0044,
+      "sparse": false
+    },
+    {
+      "group": "26-35",
+      "customers": 40812,
+      "churn_rate": 0.4616,
+      "ci95_plus_minus": 0.0048,
+      "sparse": false
+    },
+    {
+      "group": "36-50",
+      "customers": 29902,
+      "churn_rate": 0.4917,
+      "ci95_plus_minus": 0.0057,
+      "sparse": false
+    },
+    {
+      "group": "51+",
+      "customers": 29775,
+      "churn_rate": 0.5169,
+      "ci95_plus_minus": 0.0057,
+      "sparse": false
+    },
+    {
+      "group": "missing",
+      "customers": 896,
+      "churn_rate": 0.6562,
+      "ci95_plus_minus": 0.0311,
+      "sparse": true
+    }
+  ]
+}
